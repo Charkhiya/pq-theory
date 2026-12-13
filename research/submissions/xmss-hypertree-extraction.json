@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Address-tagged Merkle full leaf-and-path binding and multi-layer XMSS^MT hypertree SUF-CMA extraction",
+  "claim": "XmssHypertreeExtraction.result. For address-tagged binary Merkle trees (per-level, per-position compression H lvl pos : X -> X -> X) and multi-layer XMSS^MT hypertrees of arbitrary height h and layer depth k+1: (1) Honest completeness -- the canonical sibling path honestSibs H leaves idx reconstructs merkleNode H h (ancestorIdx idx h) leaves; (2) Full leaf-and-path SUF-CMA binding -- any authentication path (leaf', sibs) verifying to the honest root merkleNode H h 0 leaves for a valid index (ancestorIdx idx h = 0) either forces BOTH leaf' = leaves idx AND every sibling sibs lvl = honestSibs H leaves idx lvl for all lvl < h, or extracts an exact same-address compression collision H lvl pos l1 r1 = H lvl pos l2 r2 ((l1, r1) != (l2, r2)) in [0, h); (3) Multi-layer XMSS^MT hypertree extraction -- any valid (k+1)-layer hypertree signature verifying to the honest top root either extracts a same-address tree collision in some layer j <= k, or extracts a leaf-level OTS forgery (mismatched child root or distinct signature on the same child root) in some layer j <= k, or forces complete equality of bottom message, all layer signatures, and all sibling paths; (4) Sharpness and necessity -- concrete witnesses show a single tree collision permits a sibling-swap SUF forgery for the honest leaf, and dropping (lvl, pos) domain tagging permits cross-leaf replay between distinct leaves.",
+  "novelty": "Complements prior QROM/compressed-oracle XMSS bounds and WOTS+C chain extraction by formalizing the complete classical deterministic reduction core for ADRS-tagged Merkle authentication paths and arbitrary-depth XMSS^MT hypertrees in pure Lean 4: full path-plus-leaf uniqueness (required for SUF-CMA, not just leaf binding), exact layer-and-address collision localization, inductive multi-layer hypertree reduction to per-layer tree collisions or leaf OTS forgeries, and concrete sibling-swap and domain-tagging necessity witnesses.",
+  "prior_art": [
+    {
+      "reference": "A. Huelsing, D. Butin, S.-L. Gazdag, J. Rijneveld, A. Mohaisen, RFC 8391: XMSS: eXtended Merkle Signature Scheme (2018)",
+      "relationship": "Defines ADRS-tagged Merkle trees and multi-layer XMSS^MT hypertrees whose deterministic strong-unforgeability extraction core is formalized here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory research/artifacts/wotsc-tagged-extraction.json",
+      "relationship": "Formalizes the single-leaf WOTS+C multi-chain extraction core; this submission formalizes the orthogonal Merkle tree and multi-layer XMSS^MT hypertree composition layer."
+    }
+  ],
+  "research_direction": "T1: leanXMSS / XMSS^MT strong unforgeability; address-tagged Merkle full path binding and multi-layer hypertree extraction",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://datatracker.ietf.org/doc/html/rfc8391",
+        "title": "XMSS: eXtended Merkle Signature Scheme",
+        "authors": [
+          "Andreas Huelsing",
+          "Denis Butin",
+          "Stefan-Lukas Gazdag",
+          "Joost Rijneveld",
+          "Aziz Mohaisen"
+        ],
+        "relationship": "ADRS-tagged binary Merkle authentication paths and multi-layer XMSS^MT hypertree verification architecture; deterministic SUF-CMA extraction core formalized from first principles.",
+        "priority_evidence": "Published IETF RFC 8391 (2018)."
+      }
+    ],
+    "discovery_basis": "Checked research/artifacts and open PRs on MuncleUscles/pq-theory (including PR #555 single-leaf WOTS+C chain extraction and prior QROM/compressed-oracle XMSS bounds). No prior pure-Lean formalization of ADRS-tagged Merkle full leaf-and-path SUF-CMA binding, arbitrary-depth XMSS^MT hypertree extraction, and sibling-swap/domain-tagging necessity witnesses found."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-hypertree-extraction.json",
+    "reproduce": "Run pnp check research/submissions/xmss-hypertree-extraction.json --lean under Policy v7. Select XmssHypertreeExtraction.result; its five conjuncts prove honest Merkle path completeness, full leaf-and-path SUF-CMA binding with exact collision localization, arbitrary-depth XMSS^MT hypertree extraction, and sibling-swap and untagged cross-leaf replay witnesses."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD91053D00d3838495d417C731Fed619428CEb5BE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized address-tagged binary Merkle full leaf-and-path binding, arbitrary-depth XMSS^MT hypertree strong-unforgeability extraction, and concrete sibling-swap and domain-tagging necessity witnesses in pure Lean 4."
+  },
+  "limitations": "Classical exact deterministic extraction reduction for address-tagged Merkle trees and multi-layer XMSS^MT hypertrees; does not establish QROM/QRPM query bounds or adaptive multi-user security."
+}
