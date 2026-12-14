@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact 2-round single-orbital differential weight spectrum, unique 28 extremal, 14-bit gap, and 50-orbital census for Keccak-f[1600]",
+  "claim": "Summit T2 Keccak-f[1600] differential-trail result in core Lean 4.36 (imports: []). Formalizes official FIPS 202 theta, rho (Table 2), pi, and chi5 over the 1600-bit state and classifies all 50 single-orbital CP-kernel classes at z=0 (all 3,200 states by z-translation symmetry) and all 800 compatible 2-round transitions (51,200 trails). KeccakSingleOrbital2Round.result proves: (1) chi5 DDT uniformity and 4-element 1-bit DDTs of weight 2; (2) every single-orbital state is theta-fixed with Round-1 weight 4; (3) sharp 2-round bound w1+w2 >= 28 (w2 >= 24), uniquely attained at (3,1,4,2,16) via theta-sheet cancellation at (x=0,z=56) from rho(3,1)=55 and rho(3,4)=56; (4) exact 14-bit gap: all other 799 classes have w2 >= 38 (uniquely 38 at (3,1,4,3,16)), and all 49 other orbitals have w2 >= 40 (uniquely 40 at (1,0,4,1,16)); (5) exact 50-orbital min-w2 census: 1 at 24, 1 at 40, 2 at 42, 12 at 43, 34 at 44, 0 elsewhere.",
+  "novelty": "Existing credited Summit T2 work gives the unrestricted 2-round bound >= 8 and a 4-round bound of 214 for a middle orbital at the second chi input, without classifying the 2-round differential weight spectrum of single-orbital CP-kernel inputs under official FIPS 202 rho/pi/theta/chi. This proves single-orbital inputs jump the sharp 2-round minimum 3.5x from 8 to 28 (=4+24), isolates the unique extremal (3,1,4,2,16), establishes a 14-bit gap to w2=38 and 16-bit gap to other orbitals (w2>=40), and computes the 50-orbital census (1,1,2,12,34). Checked merged pq-theory Keccak artifacts for zero overlap.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-f1600-2round-diff-weight.json",
+      "relationship": "Unrestricted 2-round bound >= 8; this classifies the single-orbital CP-kernel 2-round spectrum (>= 28, unique extremal, 14-bit gap)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-f1600-middle-orbital-214.json",
+      "relationship": "4-round trail from a middle orbital at the second chi input (weight 214); this classifies forward 2-round propagation from all single-orbital inputs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-keccak-theta-inverse-single-bit-weight-851.json",
+      "relationship": "Backward theta-inverse single-bit weight 851 in core Lean 4.36; this analyzes forward 2-round propagation from single-orbital inputs."
+    }
+  ],
+  "research_direction": "Summit T2: exact single-orbital 2-round differential weight spectrum and spectral gap in Keccak-f[1600].",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Exhaustively computed official FIPS 202 Keccak-f[1600] 2-round differential weights across all 50 single-orbital CP-kernel classes and 16 chi5 outputs (800 z-classes), discovering the unique extremal w2=24 at (3,1,4,2,16), the 14-bit gap to w2=38 and 16-bit gap to w2=40, and the 50-orbital census (1,1,2,12,34)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-single-orbital-2round-spectrum.json",
+    "reproduce": "Run Policy v7 verifier on KeccakSingleOrbital2Round.result (core Lean 4.36.0, imports: [], zero native_decide/sorry)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD91053D00d3838495d417C731Fed619428CEb5BE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Theorem discovery, official FIPS 202 core Lean 4.36.0 formalization, and sparse proof verification with AI assistance."
+  },
+  "limitations": "Self-contained core-only Lean 4.36.0 encoding of FIPS 202 Keccak-f[1600] (not bridged to EthLib). Proved at z=0 (all 64 z-slices are identical by z-translation symmetry); multi-orbital inputs and 3+ round extensions remain for future work."
+}
